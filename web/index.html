@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Idea Board</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__content">
+        <div class="hero__badge">The marketplace of world-changing ideas</div>
+        <h1>Capture. Collaborate. Capitalize.</h1>
+        <p>
+          Every breakthrough begins with a spark. Idea Board makes it effortless to
+          capture your inspiration, prove its value, rally collaborators, and
+          launch it into the world.
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#submit">Submit an Idea</a>
+          <a class="btn btn--ghost" href="#pricing">Explore Memberships</a>
+        </div>
+        <div class="hero__stats">
+          <div>
+            <span class="hero__stat-value" id="stat-ideas">0</span>
+            <span class="hero__stat-label">ideas captured</span>
+          </div>
+          <div>
+            <span class="hero__stat-value" id="stat-creators">0</span>
+            <span class="hero__stat-label">creators contributing</span>
+          </div>
+          <div>
+            <span class="hero__stat-value" id="stat-invested">$0</span>
+            <span class="hero__stat-label">capital pledged</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero__glass">
+        <div class="idea-card idea-card--glass">
+          <h3>"On-demand adaptive prosthetics"</h3>
+          <p>
+            Self-adjusting prosthetics printed locally and tuned by AI powered
+            gait analysis.
+          </p>
+          <div class="idea-card__meta">
+            <span>Health · Patent ready</span>
+            <span>2.4k upvotes</span>
+          </div>
+        </div>
+        <div class="idea-card idea-card--glass">
+          <h3>"Neighborhood micro-grids"</h3>
+          <p>
+            Solar-powered energy co-ops with smart contracts distributing
+            dividends.
+          </p>
+          <div class="idea-card__meta">
+            <span>Climate · Negotiations live</span>
+            <span>$180k pledged</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section" id="framework">
+        <div class="section__header">
+          <h2>The Idea Board engine</h2>
+          <p>
+            A transparent, auditable pipeline designed to showcase your ideas,
+            validate traction, and unlock monetization in record time.
+          </p>
+        </div>
+        <div class="grid grid--4">
+          <article class="tile">
+            <span class="tile__step">1</span>
+            <h3>Submit &amp; timestamp</h3>
+            <p>
+              Launch your idea by voice or text. Every submission is
+              cryptographically timestamped and stored to establish proof of
+              authorship instantly.
+            </p>
+          </article>
+          <article class="tile">
+            <span class="tile__step">2</span>
+            <h3>Signal &amp; traction</h3>
+            <p>
+              Gather feedback through transparent voting, comments, and sentiment
+              analytics to validate demand and refine the pitch.
+            </p>
+          </article>
+          <article class="tile">
+            <span class="tile__step">3</span>
+            <h3>Deal room</h3>
+            <p>
+              Showcase revenue potential with valuation calculators, smart offer
+              templates, and a secure negotiation archive for compliance.
+            </p>
+          </article>
+          <article class="tile">
+            <span class="tile__step">4</span>
+            <h3>Monetize &amp; celebrate</h3>
+            <p>
+              Convert ideas into IP deals, sponsorships, or royalties with
+              frictionless payouts and public success stories that build your
+              brand.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section--accent" id="submit">
+        <div class="section__header">
+          <h2>Submit your next big idea</h2>
+          <p>
+            Describe it in your own words. Add rich media, categorize it, and
+            choose how much of it to reveal.
+          </p>
+        </div>
+        <form class="idea-form" id="idea-form">
+          <div class="idea-form__group">
+            <label for="idea-title">Idea title</label>
+            <input id="idea-title" name="title" type="text" required maxlength="80" />
+          </div>
+          <div class="idea-form__group idea-form__group--full">
+            <label for="idea-description">Elevator pitch</label>
+            <textarea
+              id="idea-description"
+              name="description"
+              rows="4"
+              required
+              maxlength="500"
+              placeholder="Summarize the impact, solution, and audience"
+            ></textarea>
+            <button class="btn btn--voice" type="button" id="voice-btn">
+              <span class="icon">🎙️</span>
+              Capture by voice
+            </button>
+            <span class="idea-form__hint" id="voice-hint"></span>
+          </div>
+          <div class="idea-form__group">
+            <label for="idea-category">Category</label>
+            <select id="idea-category" name="category" required>
+              <option value="">Choose one</option>
+              <option>Business</option>
+              <option>Science</option>
+              <option>Climate</option>
+              <option>Gaming</option>
+              <option>Education</option>
+              <option>Health</option>
+              <option>Creative</option>
+              <option>Community</option>
+            </select>
+          </div>
+          <div class="idea-form__group">
+            <label for="idea-visibility">Visibility</label>
+            <select id="idea-visibility" name="visibility">
+              <option value="public">Public showcase</option>
+              <option value="locked">Locked (teaser only)</option>
+            </select>
+          </div>
+          <div class="idea-form__group">
+            <label for="idea-stage">Stage</label>
+            <select id="idea-stage" name="stage">
+              <option>Concept</option>
+              <option>Prototype</option>
+              <option>Ready to launch</option>
+              <option>Scaling</option>
+            </select>
+          </div>
+          <div class="idea-form__group">
+            <label for="idea-tags">Tags</label>
+            <input
+              id="idea-tags"
+              name="tags"
+              type="text"
+              placeholder="Comma separated (e.g. AI, sustainability, fintech)"
+            />
+          </div>
+          <div class="idea-form__group idea-form__group--full idea-form__group--split">
+            <div>
+              <label for="idea-monetization">Monetization preference</label>
+              <select id="idea-monetization" name="monetization">
+                <option>Open to offers</option>
+                <option>Equity partnership</option>
+                <option>Upfront sale</option>
+                <option>Royalties</option>
+                <option>Looking for collaborators</option>
+              </select>
+            </div>
+            <div>
+              <label for="idea-valuation">Target raise / price</label>
+              <input id="idea-valuation" name="valuation" type="number" min="0" step="1000" placeholder="USD" />
+            </div>
+          </div>
+          <button class="btn btn--primary" type="submit">Publish idea</button>
+        </form>
+      </section>
+
+      <section class="section" id="library">
+        <div class="section__header section__header--row">
+          <div>
+            <h2>Global idea library</h2>
+            <p>
+              Explore the top submissions across the community. Filter by
+              category, search by keywords, or sort by traction.
+            </p>
+          </div>
+          <div class="filters">
+            <select id="filter-category">
+              <option value="all">All categories</option>
+            </select>
+            <select id="filter-sort">
+              <option value="newest">Newest</option>
+              <option value="top">Top rated</option>
+              <option value="funding">Funding raised</option>
+            </select>
+            <input id="filter-search" type="search" placeholder="Search ideas" />
+          </div>
+        </div>
+        <div class="idea-list" id="idea-list"></div>
+      </section>
+
+      <section class="section section--dark" id="leaderboard">
+        <div class="section__header">
+          <h2>Deal-flow leaderboard</h2>
+          <p>
+            Transparent rankings updated in real time. Track the hottest ideas,
+            their momentum, and the capital they are attracting.
+          </p>
+        </div>
+        <div class="leaderboard">
+          <div class="leaderboard__header">
+            <span>#</span>
+            <span>Idea</span>
+            <span>Creator</span>
+            <span>Votes</span>
+            <span>Pledged</span>
+            <span>Status</span>
+          </div>
+          <div class="leaderboard__body" id="leaderboard-body"></div>
+        </div>
+      </section>
+
+      <section class="section" id="pricing">
+        <div class="section__header">
+          <h2>Memberships for every innovator</h2>
+          <p>
+            Unlock deeper analytics, negotiation tooling, and enterprise-ready
+            deployments tailored to your goals.
+          </p>
+        </div>
+        <div class="grid grid--3">
+          <article class="plan">
+            <h3>Individual</h3>
+            <p class="plan__price">$19 <span>/ month</span></p>
+            <ul>
+              <li>Unlimited idea submissions &amp; private library</li>
+              <li>Voice capture &amp; AI summarization credits</li>
+              <li>Comment to stake support on ideas</li>
+              <li>Secure negotiation archive (5 year retention)</li>
+            </ul>
+            <button class="btn btn--ghost">Start 14-day trial</button>
+          </article>
+          <article class="plan plan--featured">
+            <div class="plan__label">Most popular</div>
+            <h3>Business</h3>
+            <p class="plan__price">$149 <span>/ month</span></p>
+            <ul>
+              <li>Unlimited team seats</li>
+              <li>Deal room collaboration &amp; secure escrow</li>
+              <li>Stripe, ACH, crypto payments</li>
+              <li>Offer templates &amp; compliance alerts</li>
+            </ul>
+            <button class="btn btn--primary">Book a demo</button>
+          </article>
+          <article class="plan">
+            <h3>Business Plus</h3>
+            <p class="plan__price">$399 <span>/ month</span></p>
+            <ul>
+              <li>Idea analytics &amp; ROI forecasts</li>
+              <li>Verified deal partners &amp; concierge sourcing</li>
+              <li>Custom success dashboards</li>
+              <li>Premium support &amp; training</li>
+            </ul>
+            <button class="btn btn--ghost">Talk to sales</button>
+          </article>
+        </div>
+        <div class="enterprise">
+          <div>
+            <h3>Business Pro &amp; Enterprise</h3>
+            <p>
+              Deploy a white-labeled Idea Farm with internal workflows, SSO,
+              advanced security controls, and integrated change management.
+            </p>
+          </div>
+          <button class="btn btn--primary">Request proposal</button>
+        </div>
+      </section>
+
+      <section class="section section--accent" id="monetize">
+        <div class="section__header">
+          <h2>Flexible monetization for every deal</h2>
+          <p>
+            Choose transparent fees or ongoing royalties. Our automated legal
+            ledger keeps both parties accountable.
+          </p>
+        </div>
+        <div class="grid grid--2">
+          <article class="monetize">
+            <h3>Finder's fee</h3>
+            <ul>
+              <li>5% on deals under $1k</li>
+              <li>3.5% on $1k – $10k</li>
+              <li>2.25% on $10k – $100k</li>
+              <li>1.5% on $100k – $1M</li>
+              <li>0.5% royalty on $1M+</li>
+            </ul>
+          </article>
+          <article class="monetize">
+            <h3>Royalty option</h3>
+            <ul>
+              <li>1% perpetual royalties in place of finder's fee</li>
+              <li>Smart contract powered distribution</li>
+              <li>Success stories featured publicly</li>
+              <li>Negotiation history archived for 5 years</li>
+              <li>Compliance reviewed by legal audit partners</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="section__header">
+          <h2>Questions from future unicorns</h2>
+        </div>
+        <div class="faq" id="faq-list">
+          <details>
+            <summary>How do I prove ownership of my idea?</summary>
+            <p>
+              Every submission is hashed and timestamped to the blockchain,
+              creating an immutable proof-of-ownership trail you can reference in
+              negotiations or IP filings.
+            </p>
+          </details>
+          <details>
+            <summary>Can I keep parts of my idea private?</summary>
+            <p>
+              Yes. Use locked mode to share a teaser while keeping sensitive
+              details redacted. Unlock for qualified buyers when you're ready to
+              negotiate.
+            </p>
+          </details>
+          <details>
+            <summary>What payment methods are supported?</summary>
+            <p>
+              Stripe, ACH, wire transfers, crypto, and escrow services are
+              available. Choose the best fit per deal.
+            </p>
+          </details>
+          <details>
+            <summary>Is there AI assistance?</summary>
+            <p>
+              Subscribers can leverage the AI Negotiator to simulate counter
+              offers, forecast deal outcomes, and keep conversations aligned with
+              compliance guidelines.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <h3>Idea Board</h3>
+        <p>
+          Built to surface the world's most transformative ideas and ensure the
+          creators behind them receive the credit and rewards they deserve.
+        </p>
+      </div>
+      <div>
+        <h4>Compliance</h4>
+        <ul>
+          <li>Legally audited T&amp;Cs</li>
+          <li>Negotiation archive retention</li>
+          <li>Security-first infrastructure</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="mailto:hello@ideaboard.app">hello@ideaboard.app</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">Twitter</a></li>
+        </ul>
+      </div>
+      <div class="footer__legal">
+        <p>© <span id="year"></span> Idea Board. All rights reserved.</p>
+        <p>By using the site you agree to our public ledger accountability.</p>
+      </div>
+    </footer>
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
